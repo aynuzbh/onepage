@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}域名绑定指引 - One Page{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h2 class="card-title mb-4">域名绑定指引</h2>
+                
+                <div class="mb-5">
+                    <h4 class="mb-3">什么是域名绑定？</h4>
+                    <p>
+                        域名绑定允许你将自定义域名（如example.com）指向你在One Page部署的网站，
+                        这样访问者就可以通过你的专属域名访问你的网站，而不是使用默认的One Page网址。
+                    </p>
+                </div>
+                
+                <div class="mb-5">
+                    <h4 class="mb-3">绑定域名的步骤</h4>
+                    <ol class="list-group list-group-numbered">
+                        <li class="list-group-item">
+                            <strong>购买域名</strong>
+                            <p class="mt-2">
+                                如果你还没有域名，可以在阿里云、腾讯云、GoDaddy等域名注册商处购买。
+                            </p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>登录域名管理控制台</strong>
+                            <p class="mt-2">
+                                登录你购买域名的服务商网站，找到域名管理或DNS设置页面。
+                            </p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>添加CNAME记录</strong>
+                            <p class="mt-2">
+                                添加一条CNAME记录，将你的域名指向我们的服务器：
+                                <div class="alert alert-info mt-2">
+                                    <strong>记录类型：</strong>CNAME<br>
+                                    <strong>主机记录：</strong>@ 或 www（根据你的需求）<br>
+                                    <strong>记录值：</strong>{{ base_url|replace('https://', '') }}<br>
+                                    <strong>TTL：</strong>600（默认值即可）
+                                </div>
+                            </p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>在One Page设置自定义域名</strong>
+                            <p class="mt-2">
+                                在网站编辑页面输入你的完整域名（如example.com或www.example.com），然后保存更改。
+                            </p>
+                        </li>
+                        <li class="list-group-item">
+                            <strong>等待DNS生效</strong>
+                            <p class="mt-2">
+                                DNS更改通常需要10分钟到24小时才能完全生效。生效后，你的域名就可以访问你的网站了。
+                            </p>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="mb-5">
+                    <h4 class="mb-3">常见问题</h4>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    为什么我的域名无法访问？
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    可能的原因包括：DNS尚未生效、CNAME记录设置错误、域名未备案（中国大陆地区）等。请检查你的DNS设置并等待足够时间让更改生效。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    我可以绑定多个域名吗？
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    目前每个网站只能绑定一个自定义域名。如果你需要绑定多个域名，可以考虑使用URL转发或在DNS设置中添加多条CNAME记录。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    支持HTTPS吗？
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    是的，所有通过自定义域名访问的网站都会自动启用HTTPS加密连接，无需额外配置。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h5 class="alert-heading">需要帮助？</h5>
+                    <p class="mb-0">
+                        如果你在绑定域名过程中遇到任何问题，请联系我们的支持团队：<a href="mailto:support@onepage.example.com">support@onepage.example.com</a>
+                    </p>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                        <i class="bi bi-arrow-left"></i> 返回我的主页
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

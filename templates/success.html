@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}部署成功 - One Page{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow text-center">
+            <div class="card-body p-5">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                </div>
+                <h2 class="card-title mb-3">网站部署成功！</h2>
+                <p class="lead mb-4">你的网站已经成功部署并可以在线访问了</p>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ site.title }}</h5>
+                        <p class="card-text">{{ site.description }}</p>
+                        <div class="d-grid gap-2">
+                            <a href="{{ site.get_url(base_url) }}" class="btn btn-primary" target="_blank">
+                                <i class="bi bi-box-arrow-up-right"></i> 访问我的网站
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('edit_site', path_name=site.path_name) }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-pencil"></i> 编辑网站信息
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-person-circle"></i> 返回我的主页
+                    </a>
+                    <a href="{{ url_for('domain_instructions') }}" class="btn btn-link">
+                        <i class="bi bi-link-45deg"></i> 如何绑定自定义域名？
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

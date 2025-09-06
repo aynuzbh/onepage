@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}服务器错误 - One Page{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 text-center">
+        <div class="mb-5">
+            <i class="bi bi-exclamation-octagon-fill text-danger" style="font-size: 5rem;"></i>
+            <h1 class="display-4 mt-3">500</h1>
+            <h2 class="mb-4">服务器错误</h2>
+            <p class="lead">抱歉，服务器在处理您的请求时遇到了问题。</p>
+        </div>
+
+        <div class="card shadow mb-5">
+            <div class="card-body">
+                <h5 class="card-title">你可以尝试以下操作：</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-house-door"></i> 返回首页
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-person-circle"></i> 我的主页
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:support@onepage.example.com" class="btn btn-outline-info">
+                            <i class="bi bi-envelope"></i> 联系支持
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            <h5 class="alert-heading">技术细节</h5>
+            <p class="mb-0">
+                我们的技术团队已经收到此错误的通知，并将尽快修复问题。
+                如果问题持续存在，请通过上面的联系方式联系我们。
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

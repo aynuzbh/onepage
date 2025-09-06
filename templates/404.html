@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}页面未找到 - One Page{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 text-center">
+        <div class="mb-5">
+            <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 5rem;"></i>
+            <h1 class="display-4 mt-3">404</h1>
+            <h2 class="mb-4">页面未找到</h2>
+            <p class="lead">抱歉，您访问的页面不存在或已被移除。</p>
+        </div>
+
+        <div class="card shadow mb-5">
+            <div class="card-body">
+                <h5 class="card-title">你可以尝试以下操作：</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-house-door"></i> 返回首页
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-person-circle"></i> 我的主页
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('domain_instructions') }}" class="btn btn-outline-info">
+                            <i class="bi bi-link-45deg"></i> 域名绑定指引
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <h5 class="alert-heading">寻找特定内容？</h5>
+            <p class="mb-0">
+                试试在首页浏览最新部署的网站，或者联系我们的支持团队：
+                <a href="mailto:support@onepage.example.com">support@onepage.example.com</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

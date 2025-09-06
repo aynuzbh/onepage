@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}我的主页 - One Page{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <h1>我的主页</h1>
+    <a href="{{ url_for('deploy') }}" class="btn btn-primary">
+        <i class="bi bi-cloud-upload"></i> 部署新网站
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-8">
+                <h3 class="mb-0">{{ user.nickname or user.username }}</h3>
+                <p class="text-muted mb-0">{{ user.email }}</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <small class="text-muted">注册于 {{ user.created_at.strftime('%Y-%m-%d') }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-4">我的网站</h2>
+
+{% if sites %}
+    <div class="row">
+        {% for site in sites %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card site-card h-100">
+                    {% if site.preview_image %}
+                        {% set preview_filename = site.preview_image.split('/')[-1] %}
+                        <img src="{{ url_for('site_previews', path_name=site.path_name, filename=preview_filename) }}" class="card-img-top site-card-img" alt="{{ site.title }}">
+                    {% else %}
+                        <div class="card-img-top site-card-img bg-secondary d-flex align-items-center justify-content-center">
+                            <i class="bi bi-file-earmark-image text-white" style="font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ site.title }}</h5>
+                        <p class="card-text text-muted">{{ site.description|truncate(100) }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="bi bi-eye"></i> {{ site.views }} 次浏览
+                            </small>
+                            <a href="{{ site.get_url(base_url) }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                                访问 <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('edit_site', path_name=site.path_name) }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> 编辑
+                            </a>
+                            <form method="POST" action="{{ url_for('delete_site', path_name=site.path_name) }}" id="delete-form-{{ site.id }}">
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDelete({{ site.id }})">
+                                    <i class="bi bi-trash"></i> 删除
+                                </button>
+                            </form>
+                            <script>
+                                function confirmDelete(siteId) {
+                                    if (confirm('确定要删除这个网站吗？此操作不可撤销！')) {
+                                        document.getElementById('delete-form-' + siteId).submit();
+                                    }
+                                }
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-emoji-frown" style="font-size: 3rem;"></i>
+        <h3 class="mt-3">你还没有部署任何网站</h3>
+        <p class="text-muted">点击上方按钮开始你的第一个部署吧！</p>
+    </div>
+{% endif %}
+{% endblock %}

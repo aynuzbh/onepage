@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}部署网站 - One Page{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h2 class="card-title mb-4">部署新网站</h2>
+                
+                <form method="POST" action="{{ url_for('deploy') }}" enctype="multipart/form-data">
+                    <!-- 基本信息 -->
+                    <div class="mb-4">
+                        <h4 class="mb-3">基本信息</h4>
+                        <div class="mb-3">
+                            <label for="title" class="form-label">网站标题</label>
+                            <input type="text" class="form-control" id="title" name="title" required>
+                            <div class="form-text">给你的网站起个名字</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">网站描述</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                            <div class="form-text">简单描述你的网站内容</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="path_name" class="form-label">路径名</label>
+                            <input type="text" class="form-control" id="path_name" name="path_name" required>
+                            <div class="form-text">只能包含字母、数字、连字符和下划线</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 预览图 -->
+                    <div class="mb-4">
+                        <h4 class="mb-3">预览图</h4>
+                        <div class="mb-3">
+                            <label for="preview_image" class="form-label">上传预览图（可选）</label>
+                            <input class="form-control" type="file" id="preview_image" name="preview_image" accept="image/*">
+                            <div class="form-text">建议尺寸：800x600像素</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 网站文件 -->
+                    <div class="mb-4">
+                        <h4 class="mb-3">网站文件</h4>
+                        <div class="mb-3">
+                            <label for="site_files" class="form-label">上传网站文件</label>
+                            <input class="form-control" type="file" id="site_files" name="site_files" required>
+                            <div class="form-text">支持单个HTML文件或包含网站所有文件的ZIP压缩包</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 高级选项 -->
+                    <div class="mb-4">
+                        <h4 class="mb-3">高级选项</h4>
+                        <div class="mb-3">
+                            <label for="custom_domain" class="form-label">自定义域名（可选）</label>
+                            <input type="text" class="form-control" id="custom_domain" name="custom_domain" placeholder="example.com">
+                            <div class="form-text">需要先配置DNS解析到我们的服务器</div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="is_public" name="is_public" checked>
+                            <label class="form-check-label" for="is_public">
+                                公开我的网站（在首页展示）
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-cloud-upload"></i> 立即部署
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
